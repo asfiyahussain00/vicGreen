@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combined Navbar</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    ul { list-style:none; }
+    a { text-decoration:none; color:#153241; }
+
+    /* ===== TOP HEADER ===== */
+    .top-header {
+      background:#fff;
+      box-shadow:0 4px 12px rgba(0,0,0,0.05);
+      position: sticky;
+      top:0;
+      z-index:1000;
+      padding:10px 20px;
+    }
+    .navbar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;  
+    }
+    .logo img { width:120px;
+    margin-left:20px ; }
+
+    .menu-toggle {
+      display:none;
+      font-size:28px;
+      cursor:pointter;
+      color:#153241;
+    }
+
+    /* ===== Combined Menu (mobile only) ===== */
+    .combined-menu {
+      display:none;
+    }
+    .combined-menu.open {
+      display:flex;
+      flex-direction:column;
+      background:#fff;
+      position:absolute;
+      top:100px;
+      left:0;
+      width:100%;
+      box-shadow:0 6px 15px rgba(0,0,0,0.1);
+      padding:10px 0;
+    }
+    .combined-menu li a {
+      display:block;
+      padding:12px 16px;
+      border-bottom:1px solid #eee;
+      font-size:16px;
+      font-weight:500;
+      color:#153241;
+      transition:0.3s;
+    }
+    .combined-menu li a:hover { color:#0f9d58; }
+
+    /* Contact Button */
+    .contact-btn {
+      padding: 8px 16px;
+      background:#0c7c43; 
+      color:#fff !important;
+      font-weight:600;
+      border-radius:6px;
+      transition:all 0.3s ease;
+      display:inline-block;
+    }
+    .contact-btn:hover { background:#0a5e34; }
+
+    /* ===== Product Header (desktop only) ===== */
+    .product-header {
+      background:#0a2540;
+      position:sticky;
+      top:65px;
+      z-index:999;
+      padding:20px 20px;
+    }
+    .product-navbar { max-width:1200px; margin:0 auto; }
+    .product-menu {
+      display:flex;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+    .product-menu li a {
+      font-size:17px;
+      font-weight:500;
+      color:#fff;
+      padding:6px 10px;
+      transition:0.3s;
+      margin-left: 30px;
+    }
+    .product-menu li a:hover { color:#0f9d58; }
+
+    /* Dropdown (desktop + mobile) */
+    .dropdown {
+      display:none;
+      position:absolute;
+      top:35px;
+      left:0;
+      background:#fff;
+      min-width:180px;
+      border-radius:5px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.2);
+      flex-direction:column;
+      z-index:10;
+    }
+    .dropdown li a {
+      display:block;
+      padding:8px 12px;
+      color:#153241;
+    }
+    .dropdown li a:hover {  color:#0f9d58; }
+    .dropdown-parent { position:relative; }
+    .dropdown-parent.open .dropdown { display:flex; }
+
+    /* ===== Responsive ===== */
+   @media (max-width: 768px) {
+  .menu-toggle { display:block; }
+  .product-header { display:none; } /* hide product bar on mobile */
+
+  /* Combined menu */
+  .combined-menu {
+    display:none;
+  }
+  .combined-menu.open {
+    display:flex;
+    flex-direction:column;
+    background:#fff;
+    position:absolute;
+    top:100px;
+    left:0;
+    width:100%;
+    box-shadow:0 6px 15px rgba(0,0,0,0.1);
+    padding:10px 0;
+  }
+  .combined-menu li a {
+    display:block;
+    padding:12px 16px;
+    border-bottom:1px solid #eee;
+    font-size:16px;
+    font-weight:500;
+    color:#153241;
+    transition:0.3s;
+  }
+  .combined-menu li a:hover {
+    background:#f0f8f4;
+    color:#0f9d58;
+  }
+
+  /* Mobile dropdown style */
+  .dropdown {
+    position:static;
+    display:none;
+    background:#f9f9f9;
+    border-radius:8px;
+    margin:5px 15px;
+    padding:8px 0;
+    box-shadow:0 3px 8px rgba(0,0,0,0.08);
+    animation: slideDown 0.3s ease;
+  }
+  .dropdown li a {
+    padding:10px 16px;
+    font-size:15px;
+    border-bottom:1px solid #eaeaea;
+    display:block;
+    color:#153241;
+  }
+  .dropdown li:last-child a {
+    border-bottom:none;
+  }
+  .dropdown li a:hover {
+    
+    color:#0f9d58;
+    border-radius:6px;
+  }
+  .dropdown.open { display:block; }
+
+  /* Slide-down animation */
+  @keyframes slideDown {
+    from { opacity:0; transform:translateY(-8px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+}
+
+.menu-toggle {
+  
+  font-size:28px;
+  cursor:pointer;
+  color:#0f9d58; 
+  border:none;
+  background:none;
+}
+
+
+
+
+/* White Navbar */
+.main-header {
+  background:#fff;
+  border-bottom:1px solid #eee;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.main-navbar {
+  max-width:1200px;
+  margin:0 auto;
+  padding:10px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.main-navbar .logo img {
+  width:120px;
+}
+
+.main-menu {
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+.main-menu li a {
+  text-decoration:none;
+  font-size:18px;
+  font-weight:700;
+  color:#153241;
+  transition:0.3s;
+  line-height: 1.5;
+}
+
+.main-menu li a:hover {
+  color:#0f9d58;
+}
+
+/* Contact button */
+.main-menu .contact-btn {
+  padding:6px 14px;
+  background:#0c7c43;
+  color:#fff !important;
+  border-radius:6px;
+  font-weight:600;
+}
+.main-menu .contact-btn:hover {
+  background:#0a5e34;
+}
+
+
+/* ==== Desktop Only ==== */
+@media (min-width: 769px) {
+  .top-header { display: none; }      
+  .main-header { display: block; }    
+  .product-header { display: block; }
+}
+
+/* ==== Mobile Only ==== */
+@media (max-width: 768px) {
+  .top-header { display: block; }     
+  .combined-menu { display: none; }   
+  .main-header { display: none; }    
+  .product-header { display: none; }  
+}
+
+  </style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<header class="top-header">
+  <div class="navbar">
+    <div class="logo">
+      <img src="/vicgreen/images/logo.jpg" alt="Logo">
+    </div>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+  </div>
+
+  <!-- Combined Menu (mobile only) -->
+  <div class="combined-menu" id="combined-menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+    
+      <li><a href="conditioner.html">Air Conditioner</a></li>
+      <li class="dropdown-parent">
+        <a href="heatpump.html" class="dropdown-toggle">Heat Pump ▾</a>
+        <ul class="dropdown">
+          <li><a href="heatpump.html">Residential</a></li>
+          <li><a href="heatpump.html">Commercial</a></li>
+        </ul>
+      </li>
+      <li><a href="solar-batteries.html">Solar Batteries</a></li>
+      <li><a href="#">Venter Cover</a></li>
+      <li class="dropdown-parent">
+        <a href="weather-seal.html" class="dropdown-toggle">Weather Seal ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Air Vent</a></li>
+          <li><a href="#">Exhaust Vent</a></li>
+        </ul>
+      </li>
+      <li><a href="shower.html">Shower Head</a></li>
+        <li><a href="contact.html" class="contact-btn">Contact Us</a></li>
+    </ul>
+  </div>
+</header>
+
+
+ 
+ <!-- WHITE NAVBAR (Top) -->
+<header class="main-header">
+  <nav class="main-navbar">
+    <div class="logo">
+      <img src="/vicgreen/images/logo.jpg" alt="Logo">
+    </div>
+    <ul class="main-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="contact-btn">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- BLUE PRODUCT NAVBAR (Neeche, untouched) -->
+<header class="product-header">
+  <nav class="product-navbar">
+    <ul class="product-menu">
+      <li><a href="conditioner.html">Air Conditioner</a></li>
+      <li class="dropdown-parent">
+        <a href="heatpump.html" class="dropdown-toggle">Heat Pump ▾</a>
+        <ul class="dropdown">
+          <li><a href="heatpump.html">Residential</a></li>
+          <li><a href="heatpump.html">Commercial</a></li>
+        </ul>
+      </li>
+      <li><a href="solar-batteries.html">Solar Batteries</a></li>
+      <li><a href="#">Venter Cover</a></li>
+      <li class="dropdown-parent">
+        <a href="weather-seal.html" class="dropdown-toggle">Weather Seal ▾</a>
+        <ul class="dropdown">
+          <li><a href="#">Air Vent</a></li>
+          <li><a href="#">Exhaust Vent</a></li>
+        </ul>
+      </li>
+      <li><a href="shower.html">Shower Head</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  const toggleBtn = document.getElementById("menu-toggle");
+  const combinedMenu = document.getElementById("combined-menu");
+  const dropdownToggles = document.querySelectorAll(".dropdown-toggle");
+
+  toggleBtn.addEventListener("click", () => {
+    combinedMenu.classList.toggle("open");
+  });
+
+  dropdownToggles.forEach(toggle => {
+    toggle.addEventListener("click", (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        const dropdown = toggle.nextElementSibling;
+        dropdown.classList.toggle("open");
+      }
+    });
+  });
+</script>
+<script src="app.js"></script>
+</body>
+</html>

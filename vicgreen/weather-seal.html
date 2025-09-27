@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Seal Solutions</title>
+  <link rel="stylesheet" href="header&footer.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden; /* prevent right scroll */
+    }
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --accent-gold: #ffb703;
+      --blue-accent: #5ea9dd;
+      --light-gray: #f5f7fa;
+      --white: #ffffff;
+      --text-dark: #222;
+      --shadow-soft: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--light-gray);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-weight: 700;
+      color: var(--green-mid);
+      word-wrap: break-word;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 0 10px;
+    }
+
+    /* Hero */
+    header.hero {
+      position: relative;
+      background: url('images/weather-seal.jpg') center/cover no-repeat;
+      height: 65vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      overflow: hidden;
+    }
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      max-width: 90%;
+      animation: floaty 6s ease-in-out infinite;
+    }
+    .hero-content h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: orange;
+    }
+    .hero-content p {
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      margin-top: 15px;
+      color: #f1f1f1;
+    }
+    @keyframes floaty {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .btn-primary {
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      margin-top: 20px;
+      font-size: 1rem;
+    }
+    .btn-primary:hover {
+      background: var(--accent-gold);
+      color: var(--text-dark);
+      transform: scale(1.08) translateY(-3px);
+    }
+
+    /* Seal Types */
+    .seal-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      margin: 60px auto;
+      padding: 0 20px;
+      max-width: 1200px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .seal-section:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+    .seal-image {
+      flex: 1;
+      min-width: 260px;
+    }
+    .seal-image img {
+      width: 100%;
+      max-width: 100%; /* prevent overflow */
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.4s;
+      height: auto;
+    }
+    .seal-image img:hover {
+      transform: scale(1.05);
+    }
+    .seal-text {
+      flex: 1;
+      min-width: 260px;
+    }
+    .seal-text h3 {
+      color: var(--green-dark);
+      margin-bottom: 15px;
+    }
+    .seal-text p {
+      color: #444;
+      line-height: 1.7;
+    }
+
+    /* Testimonials */
+    .reviews {
+      padding: 60px 20px;
+      background: var(--white);
+      text-align: center;
+      width: 100%;
+    }
+    .review-item {
+      margin: 30px auto;
+      font-style: italic;
+      color: #444;
+      max-width: 700px;
+      padding: 20px;
+      border-left: 4px solid var(--green-mid);
+      background: #f9f9f9;
+      border-radius: 10px;
+      transition: transform 0.4s;
+    }
+    .review-item:hover {
+      transform: scale(1.02);
+      background: #eef7f1;
+    }
+    .reviewer {
+      margin-top: 12px;
+      display: block;
+      font-weight: bold;
+      color: var(--green-mid);
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+    .faq-item {
+      border-bottom: 1px solid #ccc;
+      padding: 20px 0;
+      cursor: pointer;
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: var(--green-dark);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.6s ease, opacity 0.5s ease;
+      margin-top: 10px;
+      text-align: left;
+      color: #555;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 400px;
+      opacity: 1;
+    }
+    .faq-item .plus {
+      font-size: 1.6rem;
+      transition: transform 0.3s, color 0.3s;
+    }
+    .faq-item.active .plus {
+      transform: rotate(45deg);
+      color: var(--accent-gold);
+    }
+
+    /* Responsive Fixes */
+    @media (max-width: 768px) {
+      .seal-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .seal-text {
+        text-align: center;
+      }
+    }
+    @media (max-width: 320px) {
+      body {
+        font-size: 14px;
+      }
+      .hero-content {
+        padding: 10px;
+      }
+      .btn-primary {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+      .seal-section {
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+  <div class="navbar">
+    <!-- Logo -->
+    <a href="index.html" class="logo">
+      <img src="logo.jpg" alt="Vic Green Energy Logo">
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <div class="menu-btn" id="menuBtn">☰</div>
+
+    <!-- Menu -->
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+
+      <!-- Dropdown Parent -->
+      <li class="dropdown-parent">
+        <a href="#" class="dropdown-toggle">Products & Services ▾</a>
+        <ul class="dropdown">
+          <li><a href="conditioner.html">Air Conditioner</a></li>
+          <li><a href="heatpump.html">Heat Pump</a></li>
+          <li><a href="solar-batteries.html">Solar Batteries</a></li>
+
+          <!-- Sub Dropdown -->
+          <li class="sub-parent">
+            <a href="#" class="sub-toggle">OPT Solar ▾</a>
+            <ul class="sub-dropdown">
+              <li><a href="residential-solar.html">Residential Solar</a></li>
+              <li><a href="commercial-solar.html">Commercial Solar</a></li>
+            </ul>
+          </li>
+
+          <li><a href="shower.html">Shower Heads</a></li>
+          <li><a href="weather-seal.html">Weather Seal</a></li>
+          <li><a href="opt.html">OPT Lead</a></li>
+        </ul>
+      </li>
+
+      <li><a href="contact.html">Contact</a></li>
+      <li class="call-mobile">
+        <a class="call-btn" href="tel:0449149786">Call: 0449 149 786</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+
+
+  <!-- Hero -->
+  <header class="hero" data-aos="fade-down">
+    <div class="hero-content">
+      <h1>Weather Seal Solutions</h1>
+      <p>Keep your home comfortable, energy-efficient, and sealed against drafts, pests, and the elements.</p>
+      <a href="#seals"><button class="btn-primary" data-aos="zoom-in">Explore Weather Seals</button></a>
+    </div>
+  </header>
+
+  <!-- Seal Types -->
+  <section id="seals">
+    <h2>Our Weather Seals</h2>
+    <div class="seal-section" data-aos="fade-up">
+      <div class="seal-image">
+        <img src="images/air-seal.jpg" alt="Air Vent Seal">
+      </div>
+      <div class="seal-text">
+        <h3>Air Vent Seal</h3>
+        <p>Seal vents to reduce drafts and improve heat retention without blocking ventilation. Our air vent seals help you save on heating and cooling costs while maintaining healthy airflow.</p>
+      </div>
+    </div>
+
+    <div class="seal-section" data-aos="fade-up">
+      <div class="seal-image">
+        <img src="images/exhaust.jpg" alt="Exhaust Fan Seal">
+      </div>
+      <div class="seal-text">
+        <h3>Exhaust Fan Seal</h3>
+        <p>Stop unwanted airflow while maintaining necessary ventilation. Our seals prevent hot or cold air leakage, enhancing your home’s efficiency without compromising safety.</p>
+      </div>
+    </div>
+
+    <div class="seal-section" data-aos="fade-up">
+      <div class="seal-image">
+        <img src="images/chimney.jpg" alt="Chimney Seal">
+      </div>
+      <div class="seal-text">
+        <h3>Chimney Seal</h3>
+        <p>Prevent heat loss through your chimney with an effective sealing system. A chimney seal minimizes energy waste and improves comfort, especially during cold seasons.</p>
+      </div>
+    </div>
+
+    <div class="seal-section" data-aos="fade-up">
+      <div class="seal-image">
+        <img src="images/door-seals.jpg" alt="Door Seal">
+      </div>
+      <div class="seal-text">
+        <h3>Door Seal</h3>
+        <p>Seal the gaps around doors to keep insects, dust, and drafts out while retaining warmth. Durable and long-lasting, our door seals provide year-round comfort.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="reviews" data-aos="fade-up">
+    <h2>What Our Customers Say</h2>
+    <div class="review-item" data-aos="fade-up">
+      Impressed with speed & quality of the weather sealing — front door sealed, exhaust fan seals installed; difference was immediate.
+      <span class="reviewer">– EG Giray</span>
+    </div>
+    <div class="review-item" data-aos="fade-up" data-aos-delay="200">
+      The seal installation improved comfort hugely — no more drafts and energy bills are noticeably lower.
+      <span class="reviewer">– Ronald Smith</span>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section data-aos="fade-up">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-question">What is a weather seal? <span class="plus">+</span></div>
+        <div class="faq-answer">A weather seal is material used to close gaps around doors, windows, vents, chimneys etc., to reduce drafts, noise, dust, and improve energy efficiency.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How long does installation take? <span class="plus">+</span></div>
+        <div class="faq-answer">Typically under an hour per seal type, depending on complexity and number of seal points in the property.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Will sealing affect ventilation or moisture control? <span class="plus">+</span></div>
+        <div class="faq-answer">No, when done properly, seals are designed to allow necessary airflow or extractors, and prevent moisture build-up by sealing only unintended gaps.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-flex">
+      <!-- Logo -->
+      <div class="footer-logo">
+        <img src="logo.jpg" alt="Vic Green Energy Logo">
+      </div>
+
+      <!-- Footer Sections -->
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>VIC Green Energy</h3>
+          <p>Providing quality electronic products and solutions for over a decade.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley, CA</p>
+          <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+          <p><i class="fas fa-envelope"></i> info@vicgreenenergy.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2023 VIC Green Energy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: false, mirror: true });
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => q.parentElement.classList.toggle('active'));
+    });
+  </script>
+</body>
+</html>

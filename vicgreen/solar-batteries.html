@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar Batteries | Commercial & Residential</title>
+  <link rel="stylesheet" href="header&footer.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --green-soft: #eaf4f1;
+      --blue-accent: #5ea9dd;
+      --gold-accent: #ffb703;
+      --gray-light: #f5f7fa;
+      --white: #ffffff;
+      --text-dark: #222;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--gray-light);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      text-align: center;
+      color: var(--green-mid);
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    p {
+      margin-bottom: 20px;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    /* Hero */
+    header.hero {
+      position: relative;
+      background: url('images/3d-house-with-solar-pannels.jpg') center/cover no-repeat;
+      height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+    header.hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    .hero-content h1 {
+      font-size: 2.5rem;
+      animation: fadeInDown 1s;
+      color: orange;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      animation: fadeInUp 1.2s;
+    }
+    .hero-content .btn-primary {
+      margin-top: 30px;
+      display: inline-block;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 10%;
+    }
+    section.alt-bg {
+      background: var(--white);
+    }
+    section.light-bg {
+      background: var(--green-soft);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--green-dark);
+      color: white;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: block;
+      margin: 20px auto 0; /* Centered */
+      text-align: center;
+    }
+    .btn-primary:hover {
+      background: var(--gold-accent);
+      color: var(--text-dark);
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    /* Grid layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+      border: 2px solid var(--blue-accent);
+    }
+    .card img {
+      width: 100%;
+      display: block;
+    }
+    .card-content {
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .feature {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .feature:hover {
+      transform: translateY(-8px);
+      border: 2px solid var(--gold-accent);
+    }
+
+    /* Specs */
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 30px;
+      margin-top: 40px;
+      justify-content: center;
+    }
+    .specs-img, .specs-text {
+      flex: 1 1 300px;
+    }
+    .specs-img img {
+      width: 100%;
+      border-radius: 12px;
+    }
+    .specs-text {
+      text-align: center;
+    }
+
+    /* Process */
+    .process-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+    .process-card {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    .process-card:hover {
+      transform: translateY(-8px);
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 900px;
+      margin: 50px auto 0;
+      padding: 0 20px;
+    }
+    .faq-item {
+      border-bottom: 1px solid #ddd;
+      padding: 18px 0;
+      cursor: pointer;
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: var(--green-mid);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.6s ease, opacity 0.5s ease;
+      margin-top: 10px;
+      text-align: left;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .plus {
+      font-size: 1.5rem;
+      transition: transform 0.4s, color 0.3s;
+    }
+    .faq-item.active .plus {
+      transform: rotate(45deg);
+      color: var(--gold-accent);
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    /* Responsive fixes */
+    @media (max-width: 768px) {
+      header.hero {
+        height: 60vh;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .hero-content p {
+        font-size: 1rem;
+      }
+      section {
+        padding: 50px 6%;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+      .hero-content p {
+        font-size: 0.95rem;
+      }
+      .btn-primary {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+  <div class="navbar">
+    <!-- Logo -->
+    <a href="index.html" class="logo">
+      <img src="logo.jpg" alt="Vic Green Energy Logo">
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <div class="menu-btn" id="menuBtn">☰</div>
+
+    <!-- Menu -->
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+
+      <!-- Dropdown Parent -->
+      <li class="dropdown-parent">
+        <a href="#" class="dropdown-toggle">Products & Services ▾</a>
+        <ul class="dropdown">
+          <li><a href="conditioner.html">Air Conditioner</a></li>
+          <li><a href="heatpump.html">Heat Pump</a></li>
+          <li><a href="solar-batteries.html">Solar Batteries</a></li>
+
+          <!-- Sub Dropdown -->
+          <li class="sub-parent">
+            <a href="#" class="sub-toggle">OPT Solar ▾</a>
+            <ul class="sub-dropdown">
+              <li><a href="residential-solar.html">Residential Solar</a></li>
+              <li><a href="commercial-solar.html">Commercial Solar</a></li>
+            </ul>
+          </li>
+
+          <li><a href="shower.html">Shower Heads</a></li>
+          <li><a href="weather-seal.html">Weather Seal</a></li>
+          <li><a href="opt.html">OPT Lead</a></li>
+        </ul>
+      </li>
+
+      <li><a href="contact.html">Contact</a></li>
+      <li class="call-mobile">
+        <a class="call-btn" href="tel:0449149786">Call: 0449 149 786</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+
+
+
+  <!-- Hero -->
+  <header class="hero" data-aos="fade-down">
+    <div class="hero-content">
+      <h1>Solar Battery Solutions</h1>
+      <p>Store power, increase self-consumption and backup your energy during outages. Reliable battery systems for homes and businesses.</p>
+      <button class="btn-primary" data-aos="zoom-in">Explore Battery Options</button>
+    </div>
+  </header>
+
+  <!-- Features -->
+  <section class="light-bg" data-aos="fade-up">
+    <h2>Why Consider Solar Batteries?</h2>
+    <div class="features">
+      <div class="feature" data-aos="zoom-in">
+        <img src="images/storage.png" alt="Storage" width="60">
+        <h3>Energy Independence</h3>
+        <p>Reduce reliance on grid, store solar energy for night and cloudy days.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in">
+        <img src="images/reliability.png" alt="Reliability" width="60">
+        <h3>Backup Power</h3>
+        <p>Keep critical systems running during grid outages.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in">
+        <img src="images/savings.png" alt="Savings" width="60">
+        <h3>Cost Savings Over Time</h3>
+        <p>Lower electricity bills by using stored solar energy when rates are high.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in">
+        <img src="images/integration.png" alt="Integration" width="60">
+        <h3>Seamless Integration</h3>
+        <p>Works with your solar panels, smart inverters, and energy management systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specs -->
+  <section class="alt-bg" data-aos="fade-up">
+    <div class="specs">
+      <div class="specs-img" data-aos="fade-right">
+        <img src="images/ROI.jpg" alt="Solar Battery System">
+      </div>
+      <div class="specs-text" data-aos="fade-left">
+        <h2>Battery Sizes & ROI</h2>
+        <p>We offer a range of battery capacities from small home units to large commercial systems. Depending on usage, savings, and tariff structure, many customers see return on investment within 4-6 years.</p>
+        <button class="btn-primary">View Battery Models</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="light-bg" data-aos="fade-up">
+    <h2>How It Works</h2>
+    <div class="process-cards">
+      <div class="card process-card" data-aos="fade-up"><h3>1. Assessment</h3><p>We review your energy usage and recommend battery size that matches your requirement.</p></div>
+      <div class="card process-card" data-aos="fade-up"><h3>2. Design & Quote</h3><p>We prepare specifications and create an estimate, including system components and layout.</p></div>
+      <div class="card process-card" data-aos="fade-up"><h3>3. Installation</h3><p>Professional installation by certified technicians with safety and compliance.</p></div>
+      <div class="card process-card" data-aos="fade-up"><h3>4. Monitoring & Support</h3><p>Ongoing performance monitoring and after-sales support to ensure system longevity.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt-bg" data-aos="fade-up">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-question">What size battery do I need? <span class="plus">+</span></div>
+        <div class="faq-answer">The size depends on your daily usage patterns, solar generation, and goals. We analyze your bills to recommend the best size.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do batteries need maintenance? <span class="plus">+</span></div>
+        <div class="faq-answer">Modern battery systems require little maintenance. Regular updates and inspections maintain performance over 10-15 years.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Are there safety concerns? <span class="plus">+</span></div>
+        <div class="faq-answer">All our systems comply with safety standards. Proper ventilation and protection systems prevent overheating or risk.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="light-bg" data-aos="fade-up" style="text-align:center;">
+    <h2>Ready to Power Your Future?</h2>
+    <button class="btn-primary">Get a Free Battery Quote</button>
+  </section>
+
+  <footer>
+    <div class="container footer-flex">
+      <!-- Logo -->
+      <div class="footer-logo">
+        <img src="logo.jpg" alt="Vic Green Energy Logo">
+      </div>
+
+      <!-- Footer Sections -->
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>VIC Green Energy</h3>
+          <p>Providing quality electronic products and solutions for over a decade.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley, CA</p>
+          <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+          <p><i class="fas fa-envelope"></i> info@vicgreenenergy.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2023 VIC Green Energy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: false, mirror: true });
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const menu = document.getElementById('menu');
+
+  menuBtn.addEventListener('click', () => {
+    menu.classList.toggle('active');
+
+    if (menu.classList.contains('active')) {
+      menuBtn.innerHTML = "✖";       
+      menuBtn.style.color = "#0f9d58"; 
+    } else {
+      menuBtn.innerHTML = "☰";       
+      menuBtn.style.color = "#153241"; 
+    }
+  });
+
+
+
+
+</script>
+</body>
+</html>

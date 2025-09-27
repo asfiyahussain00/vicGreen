@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Residential Solar Systems</title>
+    <link rel="stylesheet" href="header&footer.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --green-dark: #2d6a4f;
+        --green-mid: #40916c;
+        --green-soft: #eaf4f1;
+        --beige: #fdf8f2;
+        --gray-light: #f5f7fa;
+        --white: #ffffff;
+        --accent-gold: #ffb703;
+        --accent-blue: #5ea9dd;
+        --text-dark: #222;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        line-height: 1.7;
+        color: var(--text-dark);
+        background: var(--gray-light);
+        overflow-x: hidden; /* fix horizontal scroll */
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--green-mid);
+        margin-bottom: 15px;
+        font-weight: 700;
+        text-align: center;
+      }
+      p {
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      /* Hero */
+      header.page-header {
+        background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+          url("images/autumn-scenery.jpg") center/cover no-repeat;
+        text-align: center;
+        padding: 120px 20px;
+        color: #fff;
+      }
+      
+      header.page-header h1 {
+        font-size: 3rem;
+        color: orange;
+      }
+      header.page-header p {
+        max-width: 700px;
+        margin: 20px auto;
+        font-size: 1.2rem;
+      }
+
+      /* Sections */
+      section {
+        padding: 90px 8%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .section-green {
+        background: linear-gradient(135deg, #f0faf6, #dff3ec);
+      }
+      .section-beige {
+        background: var(--beige);
+      }
+      .section-white {
+        background: var(--white);
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background: var(--green-dark);
+        color: white;
+        padding: 14px 36px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+      .btn-primary:hover {
+        background: var(--accent-gold);
+        color: var(--text-dark);
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Grid */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      /* Cards */
+      .card {
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        transition: all 0.4s ease;
+        width: 100%;
+      }
+      .card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+        border: 2px solid var(--accent-gold);
+      }
+      .card-content {
+        padding: 24px;
+        text-align: center;
+      }
+
+      /* Benefits */
+      .benefits {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+      .benefit {
+        background: var(--white);
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+      .benefit:hover {
+        transform: translateY(-8px);
+        border: 2px solid var(--accent-blue);
+      }
+
+      /* FAQ */
+      .faq {
+        max-width: 900px;
+        margin: 50px auto 0;
+        padding: 0 15px;
+      }
+      .faq-item {
+        border-bottom: 1px solid #ddd;
+        padding: 20px 0;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .faq-item.active {
+        border-color: var(--green-dark);
+      }
+      .faq-question {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--green-dark);
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.6s ease, opacity 0.5s ease;
+        margin-top: 10px;
+      }
+      .faq-answer p {
+        text-align: left;
+        margin: 0;
+      }
+      .faq-item.active .faq-answer {
+        max-height: 300px;
+        opacity: 1;
+      }
+      .faq-item .plus {
+        font-size: 1.4rem;
+        transition: transform 0.4s, color 0.3s;
+      }
+      .faq-item.active .plus {
+        transform: rotate(45deg);
+        color: var(--accent-gold);
+      }
+
+      /* Responsive fixes */
+      @media (max-width: 768px) {
+        section {
+          padding: 60px 6%;
+        }
+        .grid-2 {
+          gap: 20px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header.page-header h1 {
+          font-size: 1.8rem;
+        }
+        header.page-header p {
+          font-size: 0.95rem;
+        }
+        .btn-primary {
+          padding: 10px 24px;
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 350px) {
+        section {
+          padding: 40px 5%;
+        }
+        .grid-2,
+        .benefits {
+          grid-template-columns: 1fr;
+        }
+        header.page-header {
+          padding: 70px 15px;
+        }
+        header.page-header h1 {
+          font-size: 1.4rem;
+        }
+        header.page-header p {
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header>
+  <div class="navbar">
+    <!-- Logo -->
+    <a href="index.html" class="logo">
+      <img src="logo.jpg" alt="Vic Green Energy Logo">
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <div class="menu-btn" id="menuBtn">☰</div>
+
+    <!-- Menu -->
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+
+      <!-- Dropdown Parent -->
+      <li class="dropdown-parent">
+        <a href="#" class="dropdown-toggle">Products & Services ▾</a>
+        <ul class="dropdown">
+          <li><a href="conditioner.html">Air Conditioner</a></li>
+          <li><a href="heatpump.html">Heat Pump</a></li>
+          <li><a href="solar-batteries.html">Solar Batteries</a></li>
+
+          <!-- Sub Dropdown -->
+          <li class="sub-parent">
+            <a href="#" class="sub-toggle">OPT Solar ▾</a>
+            <ul class="sub-dropdown">
+              <li><a href="residential-solar.html">Residential Solar</a></li>
+              <li><a href="commercial-solar.html">Commercial Solar</a></li>
+            </ul>
+          </li>
+
+          <li><a href="shower.html">Shower Heads</a></li>
+          <li><a href="weather-seal.html">Weather Seal</a></li>
+          <li><a href="opt.html">OPT Lead</a></li>
+        </ul>
+      </li>
+
+      <li><a href="contact.html">Contact</a></li>
+      <li class="call-mobile">
+        <a class="call-btn" href="tel:0449149786">Call: 0449 149 786</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+
+
+    <!-- HERO -->
+    <header class="page-header" data-aos="fade-down">
+      <h1>Residential Solar Systems</h1>
+      <p>
+        Power your home with clean, renewable energy. Lower your bills, reduce
+        carbon footprint, and invest in a sustainable future.
+      </p>
+      <button class="btn-primary" data-aos="zoom-in" data-aos-delay="200">
+        Get Free Quote
+      </button>
+    </header>
+
+    <!-- WHY SOLAR -->
+    <section class="section-green" data-aos="fade-up">
+      <h2>Why Solar for Your Home?</h2>
+      <div class="grid-2">
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+          <img
+            src="images/house-with-solar-panels-garden.jpg"
+            alt="Solar Panels on Home"
+          />
+          <div class="card-content">
+            <h3>Reduce Electricity Bills</h3>
+            <p>
+              By generating your own power, you cut dependence on the grid and
+              save up to 70% on energy costs.
+            </p>
+          </div>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+          <img
+            src="images/3d-solar-pannels-project-energy-saving.jpg"
+            alt="Clean Energy"
+          />
+          <div class="card-content">
+            <h3>Clean & Renewable</h3>
+            <p>
+              Solar energy reduces carbon emissions and helps you contribute to
+              a sustainable planet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section-beige" data-aos="fade-up">
+      <h2>How It Works</h2>
+      <div class="grid-2">
+        <div class="card" data-aos="fade-right" data-aos-delay="100">
+          <img src="images/site.jpg" alt="Site Assessment" />
+          <div class="card-content">
+            <h3>Site & Energy Assessment</h3>
+            <p>
+              We evaluate your roof, sun exposure, and energy needs to design
+              the perfect solar system.
+            </p>
+          </div>
+        </div>
+        <div class="card" data-aos="fade-left" data-aos-delay="200">
+          <img src="images/install.jpg" alt="Installation" />
+          <div class="card-content">
+            <h3>Professional Installation</h3>
+            <p>
+              Certified technicians ensure a safe and high-performing
+              installation using premium components.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section-white" data-aos="fade-up">
+      <h2>Benefits of Choosing Our Solar Systems</h2>
+      <div class="benefits">
+        <div class="benefit" data-aos="zoom-in" data-aos-delay="100">
+          <h3>Warranty & Support</h3>
+          <p>
+            Enjoy peace of mind with long-term warranties and dedicated support
+            teams.
+          </p>
+        </div>
+        <div class="benefit" data-aos="zoom-in" data-aos-delay="200">
+          <h3>Government Rebates</h3>
+          <p>
+            Access rebates and subsidies to lower upfront installation costs.
+          </p>
+        </div>
+        <div class="benefit" data-aos="zoom-in" data-aos-delay="300">
+          <h3>Increased Home Value</h3>
+          <p>
+            Homes with solar are more attractive to buyers and hold greater
+            resale value.
+          </p>
+        </div>
+        <div class="benefit" data-aos="zoom-in" data-aos-delay="400">
+          <h3>Low Maintenance</h3>
+          <p>
+            Just occasional cleaning and inspections are needed for smooth
+            performance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-beige" data-aos="fade-up">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+          <div class="faq-question">
+            What rebates are available? <span class="plus">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Government incentives, tax credits, and feed-in tariffs are
+              available depending on your region.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+          <div class="faq-question">
+            Do solar panels work on cloudy days? <span class="plus">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Yes, panels generate energy even in diffuse light, though output
+              is reduced.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+          <div class="faq-question">
+            How long before I break even? <span class="plus">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Most systems pay for themselves within 4–7 years, depending on
+              energy use and rebates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-green" style="text-align: center" data-aos="fade-up">
+      <h2>Start Your Solar Journey Today</h2>
+      <button class="btn-primary" data-aos="zoom-in">
+        Request a Free Quote
+      </button>
+    </section>
+
+    <footer>
+    <div class="container footer-flex">
+      <!-- Logo -->
+      <div class="footer-logo">
+        <img src="logo.jpg" alt="Vic Green Energy Logo">
+      </div>
+
+      <!-- Footer Sections -->
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>VIC Green Energy</h3>
+          <p>Providing quality electronic products and solutions for over a decade.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley, CA</p>
+          <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+          <p><i class="fas fa-envelope"></i> info@vicgreenenergy.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2023 VIC Green Energy. All rights reserved.</p>
+    </div>
+  </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 1000, once: false, mirror: true });
+
+      document.querySelectorAll(".faq-question").forEach((q) => {
+        q.addEventListener("click", () => {
+          const item = q.parentElement;
+          item.classList.toggle("active");
+        });
+      });
+    </script>
+    <script>
+  // Toggle mobile menu
+  const menuBtn = document.querySelector('.menu-btn');
+  const menu = document.querySelector('.menu');
+  menuBtn.addEventListener('click', () => menu.classList.toggle('active'));
+
+  // Toggle submenus in mobile
+  document.querySelectorAll('.menu li').forEach(li => {
+    li.addEventListener('click', e => {
+      if(window.innerWidth <= 768 && li.querySelector('.dropdown, .sub-dropdown')){
+        e.preventDefault();
+        li.classList.toggle('open');
+      }
+    });
+  });
+</script>
+  </body>
+</html>
